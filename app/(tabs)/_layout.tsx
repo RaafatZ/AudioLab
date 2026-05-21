@@ -1,33 +1,67 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
+import { Image } from 'react-native'; // needed for custom icon
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        // Tab bar colors
+        tabBarActiveTintColor: "#c44da3",
+        tabBarInactiveTintColor: "#6c6f78",
+        // Tab bar background and style
+        tabBarStyle: {
+          backgroundColor: "#0a0f1a",
+          borderTopWidth: 0,
+          elevation: 0,
+          height: 60,
+        },
+        headerShown: true,
         tabBarButton: HapticTab,
+        headerStyle: {
+          justifyContent: 'center',
+          backgroundColor: "#0a0f1a",
+        },
+        headerTitleStyle: {
+          color: 'white',
+          fontSize: 30,
+        },
+        headerTitleAlign: 'center',
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'RECORD',
+          tabBarIcon: ({ color, focused }) => (
+            <Image
+              source={require('../../assets/images/microphone.jpg')}
+              style={{
+                width: 28,
+                height: 28,
+                tintColor: color,
+              }}
+              resizeMode="contain"
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="Echo"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Echo EFFECT',
+          tabBarIcon: ({ color, focused }) => (
+            <Image
+              source={require('../../assets/images/echo.png')}
+              style={{
+                width: 28,
+                height: 28,
+                tintColor: color,
+              }}
+              resizeMode="contain"
+            />
+          ),
         }}
       />
     </Tabs>
